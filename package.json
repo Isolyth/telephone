@@ -1,0 +1,10 @@
+{
+  "name": "telephone",
+  "version": "1.0.0",
+  "description": "LLM chat where every reply is run through a deliberately terrible translation chain",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>telephone ☎</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>☎ telephone</h1>
+    <p class="tagline" id="tagline">every reply survives the chain. barely.</p>
+    <button id="hops-button" type="button" title="Choose which languages every reply gets dragged through.">languages ▾</button>
+    <label class="toggle" title="When on, the model's own history is replaced with the garbled versions — it only ever sees what the translator did to it.">
+      <input type="checkbox" id="corrupt" checked />
+      <span>corrupt the model's memory</span>
+    </label>
+    <label class="toggle" title="One extra history-free request that fixes broken formatting and obvious grammar, but leaves tone and phrasing alone.">
+      <input type="checkbox" id="sanity" />
+      <span>sanity</span>
+    </label>
+    <label class="toggle" title="Like sanity, but also corrects factual mistakes. Tone and phrasing still untouched.">
+      <input type="checkbox" id="supersanity" />
+      <span>supersanity</span>
+    </label>
+    <button id="reset-chat" type="button" title="Forget the whole conversation.">reset chat</button>
+  </header>
+
+  <div id="hops-panel" hidden>
+    <div class="hops-row">
+      <span class="hops-label">en →</span>
+      <span id="hops-chips"></span>
+      <span class="hops-label">→ en</span>
+    </div>
+    <div class="hops-row">
+      <select id="lang-select"></select>
+      <button id="add-hop" type="button">add hop</button>
+      <button id="reset-hops" type="button">reset</button>
+      <span class="hops-hint">click a chip to remove it · takes effect on the next message</span>
+    </div>
+  </div>
+
+  <main id="chat"></main>
+
+  <form id="composer">
+    <textarea id="input" rows="1" placeholder="say something…" autofocus></textarea>
+    <button id="send" type="submit">send</button>
+  </form>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
